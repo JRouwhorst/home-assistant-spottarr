@@ -8,7 +8,7 @@ username="user@example.test"
 password="p\$w 'quote' \"double\" \\ \`x\` #1"
 data=$(mktemp -d)
 
-python3 "$here/fake_usenet.py" "$username" "$password" 20 &
+python3 "$here/fake_usenet.py" "$username" "$password" 120 &
 usenet=$!
 cleanup() {
   docker logs spottarr-smoke || true
@@ -20,7 +20,7 @@ trap cleanup EXIT
 jq -n --arg username "$username" --arg password "$password" '{
   usenet_hostname: "usenet.test", usenet_port: 1119, usenet_tls: false,
   usenet_username: $username, usenet_password: $password, usenet_connections: 2,
-  history_days: 30, import_batch_size: 1000, import_adult_content: false,
+  history_days: 30, import_batch_size: 100, import_adult_content: false,
   api_key: "test key", log_level: "Information"
 }' > "$data/options.json"
 sudo chown root:root "$data" "$data/options.json"
@@ -49,11 +49,19 @@ search wrong | grep -q "Incorrect user credentials"
 
 # The import normally runs every five minutes. The schedule above makes it every five seconds.
 for _ in $(seq 60); do
-  search "test key" | grep -q "Example.Show.S01E07" && break
+  search "test key" | grep "Example.Show.S01E120" > /dev/null && break
   sleep 1
 done
-search "test key" | grep -q "Example.Show.S01E07"
-curl -fsS "$url/newznab/api?t=caps" | grep -q "<caps"
+search "test key" | grep "Example.Show.S01E120" > /dev/null
+# The first batch has no spot with a category. The import must get past it.
+category() { curl -fsS -G "$url/newznab/api" -d t=search -d cat=5000 --data-urlencode "apikey=test key"; }
+for _ in $(seq 60); do
+  category | grep "Example.Show.S01E120" > /dev/null && break
+  sleep 1
+done
+category | grep "Example.Show.S01E120" > /dev/null
+
+curl -fsS "$url/newznab/api?t=caps" | grep "<caps" > /dev/null
 
 # The password must not end up in the log, and the app must stop by itself.
 if docker logs spottarr-smoke 2>&1 | grep -qF "$password"; then exit 1; fi
@@ -66,5 +74,5 @@ for _ in $(seq 60); do
   curl -fsS -o /dev/null "$url/healthz" 2> /dev/null && break
   sleep 1
 done
-search "test key" | grep -q "Example.Show.S01E07"
+search "test key" | grep "Example.Show.S01E120" > /dev/null
 echo "Smoke test passed"

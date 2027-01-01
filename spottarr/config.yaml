@@ -1,5 +1,5 @@
 name: Spottarr
-version: "1.22.0-1"
+version: "1.22.0-2"
 slug: spottarr
 description: Spotnet indexer for Prowlarr, Sonarr and Radarr, based on Spottarr
 url: https://github.com/JRouwhorst/home-assistant-spottarr

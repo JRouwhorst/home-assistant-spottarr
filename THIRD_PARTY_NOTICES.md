@@ -5,10 +5,10 @@ The files in this repository are available under the MIT License. The published 
 ## Spottarr
 
 - Project: https://github.com/Spottarr/Spottarr
-- Version: 1.22.0, unmodified
+- Version: 1.22.0, with one small fix ([`spottarr/empty-batch.patch`](spottarr/empty-batch.patch))
 - License: [MIT](https://github.com/Spottarr/Spottarr/blob/v1.22.0/LICENSE)
 
-The app image is built on the official image `ghcr.io/spottarr/spottarr:1.22.0`. It adds `start.sh` from this repository and changes only the startup settings. That base image also contains other components, such as Alpine Linux packages and .NET libraries, each under its own license.
+The app image is built on the official image `ghcr.io/spottarr/spottarr:1.22.0`. It adds `start.sh` from this repository, changes the startup settings and replaces `Spottarr.Services.dll` with a build of the 1.22.0 source that has the fix applied. That base image also contains other components, such as Alpine Linux packages and .NET libraries, each under its own license.
 
 ```text
 MIT License

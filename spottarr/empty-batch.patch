@@ -1,0 +1,40 @@
+diff --git a/src/Spottarr.Services/Spots/SpotImportService.cs b/src/Spottarr.Services/Spots/SpotImportService.cs
+index 0c1386a..fd64fcd 100644
+--- a/src/Spottarr.Services/Spots/SpotImportService.cs
++++ b/src/Spottarr.Services/Spots/SpotImportService.cs
+@@ -126,6 +126,9 @@ internal sealed class SpotImportService : ISpotImportService
+ 
+     private async Task SaveSpots(IReadOnlyList<Spot> spots, CancellationToken cancellationToken)
+     {
++        if (spots.Count == 0)
++            return;
++
+         await using var dbContext = await _dbContextFactory.CreateDbContextAsync(cancellationToken);
+ 
+         await dbContext.SaveSpotsAsync(
+diff --git a/src/Spottarr.Services/Spots/SpotPersistenceExtensions.cs b/src/Spottarr.Services/Spots/SpotPersistenceExtensions.cs
+index f5561e4..96c1236 100644
+--- a/src/Spottarr.Services/Spots/SpotPersistenceExtensions.cs
++++ b/src/Spottarr.Services/Spots/SpotPersistenceExtensions.cs
+@@ -88,6 +88,10 @@ internal static class SpotPersistenceExtensions
+             )
+             .ToList();
+ 
++        // The bulk insert throws on an empty list, and not every batch has a spot with a category.
++        if (categories.Count == 0)
++            return;
++
+         await dbContext.ExecuteBulkInsertAsync(categories, cancellationToken: cancellationToken);
+     }
+ 
+@@ -97,7 +101,9 @@ internal static class SpotPersistenceExtensions
+         bool replaceExisting,
+         CancellationToken cancellationToken
+     ) =>
+-        dbContext.Provider switch
++        // A batch in which every spot is already stored has nothing to index.
++        spots.Count == 0 ? Task.CompletedTask
++        : dbContext.Provider switch
+         {
+             DatabaseProvider.Postgres => dbContext.UpsertPostgreSqlFtsSpotsAsync(
+                 spots,

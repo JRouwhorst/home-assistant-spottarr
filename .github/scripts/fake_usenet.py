@@ -11,16 +11,19 @@ START = int(time.time()) - 86400
 def headers(number: int) -> dict[str, str]:
     date = START + number
     title = f"Example.Show.S01E{number:02d}.1080p.WEB.h264-TEST"
+    # Only the newest spots say what they are. Older spots on Spotnet often lack
+    # this, so a whole batch can be without a single category.
+    z, kind = ("z01", "<Sub>01z01</Sub>") if number > COUNT - 20 else ("", "")
     return {
         "Subject": title,
-        "From": f"tester <key.signature@17a09b04c10d01z01.123456789.10.{date}.x.y.signature>",
+        "From": f"tester <key.signature@17a09b04c10d01{z}.123456789.10.{date}.x.y.signature>",
         "Date": time.strftime("%a, %d %b %Y %H:%M:%S +0000", time.gmtime(date)),
         "Message-ID": f"<spot{number}@example.test>",
         "X-XML": (
             "<Spotnet><Posting><Key>7</Key>"
             f"<Created>{date}</Created><Poster>tester</Poster><Title>{title}</Title>"
             "<Description>Test spot</Description><Size>123456789</Size>"
-            "<Category>01<Sub>01a09</Sub><Sub>01b04</Sub><Sub>01z01</Sub></Category>"
+            "<Category>01<Sub>01a09</Sub><Sub>01b04</Sub>{kind}</Category>"
             f"<NZB><Segment>nzb{number}@example.test</Segment></NZB></Posting></Spotnet>"
         ),
     }
