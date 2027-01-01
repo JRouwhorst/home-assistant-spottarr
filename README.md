@@ -26,7 +26,7 @@ You need a Usenet subscription and Home Assistant OS on a 64-bit system: `aarch6
 The first import can take a long time. All options, the full Prowlarr steps and troubleshooting are on the **Documentation** tab of the app in Home Assistant. You can also [read them here](spottarr/DOCS.md).
 
 > [!NOTE]
-> Every release is started on `aarch64` and `amd64` with a simulated Usenet server before it is published. Version 1.22.0-1 has not been confirmed in Home Assistant or with a real Usenet provider yet.
+> Every release is started on `aarch64` and `amd64` with a simulated Usenet server before it is published. Importing spots from a real Usenet provider has been confirmed with Spottarr 1.22.0 in Home Assistant on a Raspberry Pi 5.
 
 ## Support this project
 
