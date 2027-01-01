@@ -22,7 +22,7 @@ Spottarr looks for new spots every five minutes, except between 00:00 and 01:00 
 
 Prowlarr passes the indexer on to the Sonarr and Radarr that are connected to it. Without Prowlarr, add a **Newznab** indexer in Sonarr or Radarr with the same address and key.
 
-Is the test successful but are there no results? Wait until the first spots have been collected.
+The test fails as long as Spottarr has no spots, with **Query successful, but no results were returned from your indexer**. Wait until the first batch has been collected and the number on the web page is higher than zero, then test again.
 
 ## Options
 
@@ -59,6 +59,7 @@ To collect more history later, uninstall the app, install it again and choose th
 | No spots after ten minutes | Open the **Log** tab and look for messages about the spot group. Check the server, port, username and password. |
 | Your provider reports too many connections | Lower `usenet_connections`, or the number of connections in your download program. |
 | Prowlarr reports incorrect user credentials | The API key in Prowlarr differs from the one on the **Configuration** tab. |
+| The Prowlarr test returns no results | Spottarr has not finished its first batch yet. Wait and test again. |
 | The port is already in use | Choose another port under **Network**. Use the new port in Prowlarr too. |
 | Something else goes wrong | The cause may be in Spottarr. See the [Spottarr issues](https://github.com/Spottarr/Spottarr/issues). |
 
