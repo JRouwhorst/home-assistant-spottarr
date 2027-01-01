@@ -1,0 +1,34 @@
+configuration:
+  usenet_hostname:
+    name: Usenet server
+    description: For example news.eweka.nl. Without http:// and without a port.
+  usenet_port:
+    name: Usenet port
+    description: Usually 563 with encryption and 119 without.
+  usenet_tls:
+    name: Use encryption (TLS)
+  usenet_username:
+    name: Usenet username
+  usenet_password:
+    name: Usenet password
+  usenet_connections:
+    name: Connections
+    description: Leave enough connections of your subscription for your download program.
+  history_days:
+    name: History in days
+    description: How far back Spottarr collects and keeps spots. Choose this before the first start, because a higher number later does not add older spots.
+  import_batch_size:
+    name: Batch size
+    description: Number of spots per batch. Lower this if your system runs out of memory.
+  import_adult_content:
+    name: Import adult content
+  api_key:
+    name: API key
+    description: A key that you make up. Prowlarr, Sonarr and Radarr need it to search. Without a key, everyone on your network can search.
+  admin_api_key:
+    name: Maintenance API key
+    description: Turns on Spottarr's maintenance API. Most people can leave this empty.
+  log_level:
+    name: Log level
+network:
+  8383/tcp: Spottarr (for Prowlarr, Sonarr and Radarr). Do not expose it to the internet.
